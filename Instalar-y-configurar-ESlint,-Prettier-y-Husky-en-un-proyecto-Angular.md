@@ -149,12 +149,14 @@ Dentro del array de `overrides` para `files` de tipo `*.html`:
 Crear el fichero `.eslintignore` en la raíz del proyecto (mismo nivel en el que está el .eslintrc.json). Este fichero sirve para decirle a ESLint qué ficheros no debe tener en cuenta.
 El contenido de este fichero será el siguiente:
 
->node_modules\
->dist
->coverage
->/src/testing
->package.json
->package-lock.json
+```
+node_modules\
+dist
+coverage
+/src/testing
+package.json
+package-lock.json
+```
 
 Crear el fichero `.prettierrc` (al mismo nivel que `.eslintignore`). Este fichero sirve para indicar las reglas que queremos aplicar. El contenido del fichero será el siguiente:
 
@@ -175,10 +177,12 @@ Crear el fichero `.prettierrc` (al mismo nivel que `.eslintignore`). Este ficher
 
 Crear el fichero `.prettierignore` (al mismo nivel que `.prettierrc`). Este fichero indica a prettier los ficheros que debe ignorar. El contenido del fichero será el siguiente:
 
->build
->coverage
->e2e
->node_modules
+```
+build
+coverage
+e2e
+node_modules
+```
 
 Añadir al `package.json` el siguiente script justo debajo del script `lint`:
 
