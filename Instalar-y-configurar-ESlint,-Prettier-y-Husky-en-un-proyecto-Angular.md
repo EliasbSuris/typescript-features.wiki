@@ -248,9 +248,46 @@ En VSCode, si cambias una regla en el fichero `.prettierrc`, normalmente, no se 
 
 Para que Webstorm formatee el código automáticamente al guardar es necesario marcar la opción `Run eslint — fix` en `Actions On Save`.
 
+## Paso 5: Añadir Husky:
 
+Como indica la web oficial de **Husky** hay varias formas de hacer la instalación:
 
+- Automática (Recomendada) https://typicode.github.io/husky/getting-started.html#automatic-recommended
+- Manual https://typicode.github.io/husky/getting-started.html#manual
 
+```npx husky-init && npm install```
+
+Este comando debería:
+
+- Añadir **Husky** a las `devDependencies` del `package.json`.
+- Añadir el script `"prepare": "husky install"` al `package.json`
+- Crear el fichero `pre-commit` dentro de una nueva carpeta llamada `.husky`. Dentro de dicha carpeta también se crea una subcarpeta `_` que contiene configuración propia de **Husky** con un `.gitignore`.
+
+En el fichero `pre-commit` cambiamos la línea que pone:
+```npm test```
+por
+```npx lint-staged```
+
+Con esta configuración no podremos realizar un commit si el comando `npx lint-staged` no pasa correctamente.
+
+## PASO 6 Creación de Hooks:
+
+**Husky** permite crear más hooks y para ello se puede usar el siguiente comando:
+
+```npx husky add .husky/pre-push 'npm run build:prod'```
+
+Puede que el comando no funcione correctamente (la propia documentación oficial indica que en Windows puede fallar). La alternativa es ejecutar el siguiente comando:
+
+```node ./node_modules/husky/lib/bin.js add .husky/pre-push 'npm run build:prod'```
+
+Dónde `pre-push` es el hook que queremos utilizar y entre comillas simples el comando o comandos a ejecutar en el hook. En este caso, se ejecuta un build de la app de producción antes de hacer el push. Si dicho build falla, no se hará el push.
+
+Si por algún motivo fallan ambos comandos, también se puede añadir manualmente el fichero a la carpeta `.husky`. Es importante que el nombre del fichero sea exactamente igual al hook de git que queremos usar y no debe tener ninguna extensión. Las dos primeras líneas del script deben contener lo siguiente:
+
+``` bash
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+```
 
 Documentación para consultar cualquier duda:
 - https://medium.com/@bhavinmatariya99/painless-migration-of-tslint-to-eslint-angular-b25da240320c
