@@ -22,6 +22,8 @@ Con estos comandos vamos a instalar:
 
 ## Paso 2: Configurar ESLint y Prettier
 
+En este paso vamos a añadir una configuración básica por defecto que puede ser modificada añadiendo/eliminando reglas. La opción del **parserOptions** solo es necesaria si alguna rule de ESlint lo necesita.
+
 ### Editar el fichero `.eslintrc.json`:
 
 Dentro del array de `overrides` para `files` de tipo `*.ts`:
