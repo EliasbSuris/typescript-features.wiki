@@ -270,7 +270,7 @@ por
 
 Con esta configuración no podremos realizar un commit si el comando `npx lint-staged` no pasa correctamente.
 
-## PASO 6 Creación de Hooks:
+## PASO 6: Creación de Hooks:
 
 **Husky** permite crear más hooks y para ello se puede usar el siguiente comando:
 
