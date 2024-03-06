@@ -2,7 +2,9 @@
 
 Añadir `@angular-eslint` al proyecto
 
-```bash ng add @angular-eslint/schematics```
+```bash 
+ng add @angular-eslint/schematics
+```
 
 # Instalar y configurar Prettier con ESLint
 
@@ -10,9 +12,13 @@ Añadir `@angular-eslint` al proyecto
 
 Ejecutar los siguiente comandos:
 
-```bash npm install --save-dev @typescript-eslint/eslint-plugin eslint-plugin-prettier```
+```bash 
+npm install --save-dev @typescript-eslint/eslint-plugin eslint-plugin-prettier
+```
 
-```npm install --save-dev prettier prettier-eslint eslint-config-prettier```
+```bash
+npm install --save-dev prettier prettier-eslint eslint-config-prettier
+```
 
 Con estos comandos vamos a instalar:
 - `@typescript-eslint/eslint-plugin` es un complemento que contiene un puñado de reglas específicas para TypeScript.
