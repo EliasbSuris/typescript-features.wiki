@@ -122,7 +122,8 @@ Dentro del array de `overrides` para `files` de tipo `*.html`:
         "*.html"
       ],
       "extends": [
-        "plugin:@angular-eslint/template/recommended"
+        "plugin:@angular-eslint/template/recommended",
+        "plugin:@angular-eslint/template/accessibility"
       ],
       "rules": {}
     }
@@ -174,7 +175,7 @@ Crear el fichero `.prettierrc` (al mismo nivel que `.eslintignore`). Este ficher
   "semi": true,
   "bracketSpacing": true,
   "arrowParens": "avoid",
-  "trailingComma": "none",
+  "trailingComma": "es5",
   "bracketSameLine": true,
   "printWidth": 120,
   "endOfLine": "auto"
