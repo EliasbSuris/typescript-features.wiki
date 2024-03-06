@@ -2,7 +2,9 @@
 
 Añadir `@angular-eslint` al proyecto
 
-```ng add @angular-eslint/schematics```
+```bash 
+ng add @angular-eslint/schematics
+```
 
 # Instalar y configurar Prettier con ESLint
 
