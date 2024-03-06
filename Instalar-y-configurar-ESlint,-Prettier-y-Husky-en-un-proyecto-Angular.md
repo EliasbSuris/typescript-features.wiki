@@ -63,7 +63,7 @@ Añadir `parserOptions` justo debajo de `files` con el siguiente contenido:
           "error",
           {
             "type": "element",
-            "prefix": ["app", "ges"],
+            "prefix": ["app"],
             "style": "kebab-case"
           }
         ],
@@ -71,7 +71,7 @@ Añadir `parserOptions` justo debajo de `files` con el siguiente contenido:
           "error",
           {
             "type": "attribute",
-            "prefix": ["app", "ges"],
+            "prefix": ["app"],
             "style": "camelCase"
           }
         ],
