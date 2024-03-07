@@ -1,1 +1,1 @@
-Welcome to the typescript-features wiki!
+[Instalar y configurar ESlint y Prettier para una app Angular ](https://github.com/EliasbSuris/typescript-features/wiki/Instalar-y-configurar-ESlint,-Prettier-y-Husky-en-un-proyecto-Angular)
