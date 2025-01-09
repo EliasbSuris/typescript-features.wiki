@@ -20,20 +20,11 @@ Nos debería crear el **pre-commit hook** como ejemplo y modificar el `package.j
 
 ### 2.- La carpeta de Git y el package.json NO comparten el mismo directorio:
 
-Si el directorio donde se encuentra la carpeta `.git` y el fichero `package.json` **NO** es la misma, podemos usar la herramienta [auto-husky](https://github.com/g-script/auto-husky).
+Lo mejor que podemos hacer es copiar la carpeta `.husky` de un proyecto que cumpla el punto `La carpeta de Git y el package.json comparten el mismo directorio` y pegar dicha carpeta dentro del directorio dónde esté la carpeta `.git`.
 
-Para ello, primero podemos instalarla globalmente ejecutando:
+Una vez hecho esto modificamos el `package.json` a mano y añadimos el siguiente script:
 ```
-npm install -g auto-husky
+"prepare": "cd .. && husky"
 ```
-
-Una vez instalada, ejecutamos el comando:
-```
-npx auto-husky -d ./path_to_folder_containing_package_json
-```
-Ejecutando este comando debería crearnos el **pre-commit hook** como ejemplo y modificar el `package.json` añadiendo el script prepare con un contenido parecido a esto:
-
-```
-"prepare": "cd .. && husky install path_to_folder_containing_package_json\\.husky"
-```
+En este caso suponemos que entre la carpeta dónde se encuentra el `package.json` y la carpeta dónde hemos pegado la carpeta `.husky`, solo hay 1 nivel de diferenfcia (por eso el cd ..). El objetivo es que al ejecutar `npm i` se ejecute el comando `prepare` y este comando ejecute husky.
 
