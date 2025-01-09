@@ -1,1 +1,1 @@
-[Instalar y configurar ESlint y Prettier para una app Angular ](https://github.com/EliasbSuris/typescript-features/wiki/Instalar-y-configurar-ESlint,-Prettier-y-Husky-en-un-proyecto-Angular)
+[Instalar y configurar ESlint 8, Prettier y Husky 8 para una app Angular ](https://github.com/EliasbSuris/typescript-features/wiki/Instalar-y-configurar-ESlint-8,-Prettier-y-Husky-8-en-un-proyecto-Angular)
