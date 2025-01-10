@@ -20,11 +20,12 @@ Nos debería crear el **pre-commit hook** como ejemplo y modificar el `package.j
 
 ### 2.- La carpeta de Git y el package.json NO comparten el mismo directorio:
 
-Lo mejor que podemos hacer es copiar la carpeta `.husky` de un proyecto que cumpla el punto `La carpeta de Git y el package.json comparten el mismo directorio` y pegar dicha carpeta dentro del directorio dónde esté la carpeta `.git`.
+El comando `npx husky init` no va a funcionar, por lo que será necesario realizar una instalación manual.
 
-Una vez hecho esto modificamos el `package.json` a mano y añadimos el siguiente script:
+Añadimos al `package.json` el siguiente script:
 ```
 "prepare": "cd .. && husky"
 ```
 En este caso suponemos que entre la carpeta dónde se encuentra el `package.json` y la carpeta dónde hemos pegado la carpeta `.husky`, solo hay 1 nivel de diferenfcia (por eso el cd ..). El objetivo es que al ejecutar `npm i` se ejecute el comando `prepare` y este comando ejecute husky.
 
+Lanzamos un `npm install` para confirmar que el prepare está funcionando correctamente.
