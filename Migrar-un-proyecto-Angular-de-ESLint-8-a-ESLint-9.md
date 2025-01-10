@@ -1,7 +1,7 @@
 La versión 9 de ESLint trae consigo una nueva forma de configuración llamada **Flat Config** que complica bastante la migración del proyecto Angular, porque también han cambiado bastantes paquetes necesarios para aplicar ESLint a un proyecto Angular con typescript `angular-eslint` y `typescript-eslint`.
 
 Hasta ESLint 8, eran necesarios varios paquetes de `angular-eslint` para poder hacer funcionar ESLint en Angular, por ejemplo un proyecto con Angular 18 necesitaba:
-```
+```json
     "@angular-eslint/builder": "18.1.0",
     "@angular-eslint/eslint-plugin": "18.1.0",
     "@angular-eslint/eslint-plugin-template": "18.1.0",
@@ -10,7 +10,7 @@ Hasta ESLint 8, eran necesarios varios paquetes de `angular-eslint` para poder h
 ```
 
 En cuanto a `typescript-eslint` eran necesarios los siguientes paquetes:
-```
+```json
     "@typescript-eslint/eslint-plugin": "^7.16.1",
     "@typescript-eslint/parser": "^7.16.1",
 ```
@@ -20,19 +20,165 @@ Esto hacía un poco engorrosa la actualización a nuevas versiones, además de t
 Aprovechando el cambio tan grande que ha sido ESLint 9, los equipos detrás de `angular-eslint` y `typescript-eslint` han decidido "comprimir" todo en un único paquete para angular y otro para typescript. 
 
 Por tanto con ESLint 9 para `angular-eslint` necesitamos instalar el paquete:
-```
+```json
     "angular-eslint": "18.3.0",
 ```
 
 Y para `typescript-eslint`:
-```
+```json
     "typescript-eslint": "8.3.0"
 ```
 
 El resto de paquetes necesarios para integrarse con `prettier` siguen siendo los mismos:
-```
+```json
     "eslint-config-prettier": "^9.1.0",
     "eslint-plugin-prettier": "^5.2.1",
     "prettier": "^3.3.3",
 ```
 
+Con ESLint 8 necesitabamos un fichero de configuración `.eslintrc.json` y se podía usar otro fichero de configuración para omitir ficheros/carpetas `.eslintignore`. Pero como hemos comentado al principio, ESLint 9 trae consigo la **Flat Config**, que es la que usa por defecto, por lo tanto, para esta nueva configuración es necesario un fichero de configuración `eslint.config.js`.
+
+Un ejemplo de un fichero de configuración con la **Flat Config** sería el siguiente:
+```typescript
+// @ts-check
+const eslint = require("@eslint/js");
+const tseslint = require("typescript-eslint");
+const angular = require("angular-eslint");
+const eslintConfigPrettier = require('eslint-config-prettier');
+const eslintPluginPrettier = require('eslint-plugin-prettier');
+const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommended');
+
+module.exports = tseslint.config(
+  {
+    ignores: [
+      "projects/**/*",
+      "**/node_modules",
+      "**/dist",
+      "**/coverage",
+      "src/testing",
+      "**/package.json",
+      "**/package-lock.json",
+      "**/.history"
+    ],
+    files: ["**/*.ts"],
+    extends: [
+      eslint.configs.recommended,
+      ...tseslint.configs.recommended,
+      ...tseslint.configs.stylistic,
+      ...angular.configs.tsRecommended,
+    ],
+    processor: angular.processInlineTemplates,
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: "script",
+      parserOptions: {
+          project: ["**/tsconfig.json"],
+      },
+    },
+    plugins: {
+      prettier: eslintPluginPrettier
+    },
+    rules: {
+      "@angular-eslint/component-class-suffix": [
+        "error",
+        {
+          "suffixes": [
+            "Page",
+            "Component"
+          ]
+        }
+      ],
+      "@angular-eslint/component-selector": [
+        "error",
+        {
+          "type": "element",
+          "prefix": [
+            "app",
+            "ges"
+          ],
+          "style": "kebab-case"
+        }
+      ],
+      "@angular-eslint/directive-selector": [
+        "error",
+        {
+          "type": "attribute",
+          "prefix": [
+            "app",
+            "ges"
+          ],
+          "style": "camelCase"
+        }
+      ],
+      "@typescript-eslint/naming-convention": 0,
+      "@typescript-eslint/ban-tslint-comment": "error",
+      "@typescript-eslint/explicit-function-return-type": "error",
+      "@typescript-eslint/array-type": [
+        "error",
+        {
+          "default": "array-simple",
+          "readonly": "array-simple"
+        }
+      ],
+      "@typescript-eslint/consistent-generic-constructors": [
+        "error",
+        "constructor"
+      ],
+      "@typescript-eslint/no-unnecessary-boolean-literal-compare": "warn",
+      "@typescript-eslint/prefer-optional-chain": "error",
+      "@typescript-eslint/explicit-member-accessibility": [
+        "error",
+        {
+          "accessibility": "explicit",
+          "overrides": {
+            "constructors": "no-public"
+          },
+          "ignoredMethodNames": [
+            "ngOnChanges",
+            "ngOnInit",
+            "ngDoCheck",
+            "ngAfterContentInit",
+            "ngAfterContentChecked",
+            "ngAfterViewInit",
+            "ngAfterViewChecked",
+            "ngOnDestroy"
+          ]
+        }
+      ],
+      "@typescript-eslint/no-duplicate-enum-values": "error",
+      "@typescript-eslint/no-useless-empty-export": "error",
+      "@typescript-eslint/member-ordering": "error",
+      "@typescript-eslint/prefer-enum-initializers": "error",
+      "@typescript-eslint/no-unused-expressions": "off",
+      ...eslintConfigPrettier.rules,
+      ...eslintPluginPrettierRecommended.rules
+    },
+  },
+  {
+    files: ["**/*.html"],
+    extends: [
+      ...angular.configs.templateRecommended,
+      // ...angular.configs.templateAccessibility,
+    ],
+    rules: {},
+  },
+  {
+    files: ["**/*.html"],
+    ignores: ["**/inline-template-*.component.html"],
+    plugins: {
+      prettier: eslintPluginPrettier
+    },
+    rules: {
+      "prettier/prettier": [
+        "error",
+        {
+          "parser": "angular",
+          "endOfLine": "auto"
+        }
+      ],
+      ...eslintPluginPrettierRecommended.rules
+    },
+  }
+);
+
+```
