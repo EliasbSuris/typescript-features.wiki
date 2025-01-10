@@ -29,3 +29,10 @@ Añadimos al `package.json` el siguiente script:
 En este caso suponemos que entre la carpeta dónde se encuentra el `package.json` y la carpeta dónde hemos pegado la carpeta `.husky`, solo hay 1 nivel de diferenfcia (por eso el cd ..). El objetivo es que al ejecutar `npm i` se ejecute el comando `prepare` y este comando ejecute husky.
 
 Lanzamos un `npm install` para confirmar que el prepare está funcionando correctamente.
+
+## Crear Nuevos Hooks:
+
+Podemos o bien crear el fichero con el nombre correspondiente al hook manualmente dentro de la carpeta `.husky` o ejecutar el comando:
+```
+echo "script_content" > .husky/hook_name
+```
