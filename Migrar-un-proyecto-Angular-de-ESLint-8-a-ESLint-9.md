@@ -224,7 +224,7 @@ module.exports = tseslint.config(
 );
 );
 ```
-Por último, si queremos aplicar esta config de eslint al aplicar el linter sobre mi lib utilizando el comando `ng lint`, tenemos que añadir al `angular.json`:
+Por último, si queremos aplicar esta config de eslint sobre la lib utilizando el comando `ng lint`, tenemos que añadir al `angular.json`:
 
 ```js
 "architect": {
@@ -238,3 +238,4 @@ Por último, si queremos aplicar esta config de eslint al aplicar el linter sobr
           }
         }
 ```
+Sino especificamos el `eslintConfig` aplicará la config root. Es necesario sustituir `project_name` por el nombre del proyecto según corresponda.
