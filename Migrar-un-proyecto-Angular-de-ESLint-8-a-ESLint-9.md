@@ -179,3 +179,45 @@ module.exports = tseslint.config(
 );
 ```
 
+En el caso de tener un workspace con la app base y una o más libs/apps en la carpeta projects, si queremos aplicar reglas diferentes a cada lib/app, tenemos que añadir un fichero de configuración `eslint.config.js` en la misma carpeta que el package.json de dicha lib/app. El fichero es recomendable que importe el fichero `eslint.config.js` base del workspace y luego sobreescriba las rules que sean diferentes. Por ejemplo, si quiero que los selectores de los componentes y directivas de mi lib empiecen con el prefijo `lib`:
+
+```json
+module.exports = tseslint.config(
+    // Apply the root config first
+  ...rootConfig,
+  {
+    files: ["**/*.ts"],
+    rules: {
+      "@angular-eslint/component-class-suffix": [
+        "error",
+        {
+          "suffixes": [
+            "Component"
+          ]
+        }
+      ],
+      "@angular-eslint/component-selector": [
+        "error",
+        {
+          "type": "element",
+          "prefix": [
+            "lib"
+          ],
+          "style": "kebab-case"
+        }
+      ],
+      "@angular-eslint/directive-selector": [
+        "error",
+        {
+          "type": "attribute",
+          "prefix": [
+            "lib"
+          ],
+          "style": "camelCase"
+        }
+      ],    
+    }
+  }
+);
+);
+```
