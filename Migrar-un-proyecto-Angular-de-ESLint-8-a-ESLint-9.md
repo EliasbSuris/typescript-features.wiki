@@ -51,11 +51,9 @@ const eslintPluginPrettierRecommended = require('eslint-plugin-prettier/recommen
 module.exports = tseslint.config(
   {
     ignores: [
-      "projects/**/*",
       "**/node_modules",
       "**/dist",
       "**/coverage",
-      "src/testing",
       "**/package.json",
       "**/package-lock.json",
       "**/.history"
@@ -70,12 +68,13 @@ module.exports = tseslint.config(
     processor: angular.processInlineTemplates,
     languageOptions: {
       ecmaVersion: 2022,
-      sourceType: "script",
       parserOptions: {
-          project: ["**/tsconfig.json"],
+          project: true,
+          tsconfigRootDir: __dirname,
       },
     },
     plugins: {
+      '@typescript-eslint': tseslint.plugin,
       prettier: eslintPluginPrettier
     },
     rules: {
@@ -94,7 +93,6 @@ module.exports = tseslint.config(
           "type": "element",
           "prefix": [
             "app",
-            "ges"
           ],
           "style": "kebab-case"
         }
@@ -105,7 +103,6 @@ module.exports = tseslint.config(
           "type": "attribute",
           "prefix": [
             "app",
-            "ges"
           ],
           "style": "camelCase"
         }
@@ -180,5 +177,5 @@ module.exports = tseslint.config(
     },
   }
 );
-
 ```
+
