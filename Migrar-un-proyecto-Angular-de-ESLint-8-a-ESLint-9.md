@@ -255,3 +255,5 @@ En el caso de que en tu `angular.json` no aparezca eslint en la sección del `cl
 ng config cli.schematicCollections "[\"angular-eslint\"]"
 
 ```
+
+P.D: Sí estás usando `lint-staged` para aplicar ESLint solo en los ficheros incluidos en el commit y la config es diferente para cada app, es necesario que cada app/lib tenga creado su fichero de configuración para `lint-staged` a la altura de su `package.json`. Si solo tienes un fichero de configuración, aplicará a todos los ficheros las reglas del `eslint.config.js` a todo.
