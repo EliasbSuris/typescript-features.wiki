@@ -239,3 +239,19 @@ Por último, si queremos aplicar esta config de eslint sobre la lib utilizando e
         }
 ```
 Sino especificamos el `eslintConfig` aplicará la config root. Es necesario sustituir `project_name` por el nombre del proyecto según corresponda.
+
+Si estamos en un proyecto recién creado, existe la opción de utilizar schematics con el comando `ng add`:
+```bash
+ng add @angular-eslint/schematics
+```
+Qué si estamos en las últimas versiones de Angular (probado con Angular 18 y 19), directamente añadirá al proyecto todos los paquetes necesarios para configurar **ELint 9** y puede que nos cree el fichero `eslint.config.js` root. También debería añadir al `angular.json` en la sección referente al `cli`:
+```json
+  "cli": {
+    "schematicCollections": ["@angular-eslint/schematics"]
+  },
+```
+En el caso de que en tu `angular.json` no aparezca eslint en la sección del `cli` puedes añadirlo a mano o ejecutar el siguiente comando dentro de tu proyecto:
+```bash
+ng config cli.schematicCollections "[\"angular-eslint\"]"
+
+```
