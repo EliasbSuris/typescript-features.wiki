@@ -1,3 +1,5 @@
+# Migrar un proyecto Angular de ESLint 8 a 9
+
 La versión 9 de ESLint trae consigo una nueva forma de configuración llamada **Flat Config** que complica bastante la migración del proyecto Angular, porque también han cambiado bastantes paquetes necesarios para aplicar ESLint a un proyecto Angular con typescript `angular-eslint` y `typescript-eslint`.
 
 Hasta ESLint 8, eran necesarios varios paquetes de `angular-eslint` para poder hacer funcionar ESLint en Angular, por ejemplo un proyecto con Angular 18 necesitaba:
@@ -256,4 +258,6 @@ ng config cli.schematicCollections "[\"angular-eslint\"]"
 
 ```
 
-P.D: Sí estás usando `lint-staged` para aplicar ESLint solo en los ficheros incluidos en el commit y la config es diferente para cada app, es necesario que cada app/lib tenga creado su fichero de configuración para `lint-staged` a la altura de su `package.json`. Si solo tienes un fichero de configuración, aplicará a todos los ficheros las reglas del `eslint.config.js` a todo.
+# Uso de `lint-staged`
+
+Sí estás usando `lint-staged` para aplicar ESLint solo en los ficheros incluidos en el commit y la config es diferente para cada app, es necesario que cada app/lib tenga creado su fichero de configuración para `lint-staged` a la altura de su `package.json`. Si solo tienes un fichero de configuración, aplicará a todos los ficheros las reglas del `eslint.config.js` a todo.
