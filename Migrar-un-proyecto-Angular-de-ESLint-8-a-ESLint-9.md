@@ -39,7 +39,7 @@ El resto de paquetes necesarios para integrarse con `prettier` siguen siendo los
 Con ESLint 8 necesitabamos un fichero de configuración `.eslintrc.json` y se podía usar otro fichero de configuración para omitir ficheros/carpetas `.eslintignore`. Pero como hemos comentado al principio, ESLint 9 trae consigo la **Flat Config**, que es la que usa por defecto, por lo tanto, para esta nueva configuración es necesario un fichero de configuración `eslint.config.js`.
 
 Un ejemplo de un fichero de configuración con la **Flat Config** sería el siguiente:
-```typescript
+```js
 // @ts-check
 const eslint = require("@eslint/js");
 const tseslint = require("typescript-eslint");
@@ -181,7 +181,10 @@ module.exports = tseslint.config(
 
 En el caso de tener un workspace con la app base y una o más libs/apps en la carpeta projects, si queremos aplicar reglas diferentes a cada lib/app, tenemos que añadir un fichero de configuración `eslint.config.js` en la misma carpeta que el package.json de dicha lib/app. El fichero es recomendable que importe el fichero `eslint.config.js` base del workspace y luego sobreescriba las rules que sean diferentes. Por ejemplo, si quiero que los selectores de los componentes y directivas de mi lib empiecen con el prefijo `lib`:
 
-```json
+```js
+// @ts-check
+const tseslint = require("typescript-eslint");
+const rootConfig = require('../../eslint.config.js');
 module.exports = tseslint.config(
     // Apply the root config first
   ...rootConfig,
@@ -220,4 +223,18 @@ module.exports = tseslint.config(
   }
 );
 );
+```
+Por último, si queremos aplicar esta config de eslint al aplicar el linter sobre mi lib utilizando el comando `ng lint`, tenemos que añadir al `angular.json`:
+
+```js
+"architect": {
+        // other configs like build/test...
+        "lint": {
+          "builder": "@angular-eslint/builder:lint",
+          "options": {
+            "lintFilePatterns": ["projects/project_name/**/*.ts", "projects/project_name/**/*.html"],
+            "eslintConfig": "projects/project_name/eslint.config.js"
+
+          }
+        }
 ```
