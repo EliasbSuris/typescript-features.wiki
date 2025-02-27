@@ -123,6 +123,7 @@ module.exports = tseslint.config(
         "error",
         "constructor"
       ],
+      // This rule requires strictNullChecks: true to work properly
       "@typescript-eslint/no-unnecessary-boolean-literal-compare": "warn",
       "@typescript-eslint/prefer-optional-chain": "error",
       "@typescript-eslint/explicit-member-accessibility": [
