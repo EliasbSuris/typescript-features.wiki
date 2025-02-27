@@ -86,6 +86,7 @@ Añadir `parserOptions` justo debajo de `files` con el siguiente contenido:
           }
         ],
         "@typescript-eslint/consistent-generic-constructors": ["error", "constructor"],
+        // It requires strictNullChecks: true to work properly
         "@typescript-eslint/no-unnecessary-boolean-literal-compare": "warn",
         "@typescript-eslint/prefer-optional-chain": "error",
         "@typescript-eslint/explicit-member-accessibility": [
