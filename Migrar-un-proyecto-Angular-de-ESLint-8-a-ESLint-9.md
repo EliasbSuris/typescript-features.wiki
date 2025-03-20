@@ -23,12 +23,12 @@ Aprovechando el cambio tan grande que ha sido ESLint 9, los equipos detrás de `
 
 Por tanto con ESLint 9 para `angular-eslint` necesitamos instalar el paquete:
 ```json
-    "angular-eslint": "18.3.0",
+"angular-eslint": "18.3.0"
 ```
 
 Y para `typescript-eslint`:
 ```json
-    "typescript-eslint": "8.3.0"
+"typescript-eslint": "8.3.0"
 ```
 
 El resto de paquetes necesarios para integrarse con `prettier` siguen siendo los mismos:
